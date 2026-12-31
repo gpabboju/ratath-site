@@ -422,5 +422,13 @@
     &copy; 2027 Ratath LLC. All rights reserved. &nbsp;|&nbsp; Cloud Solutions & IT Consulting &nbsp;|&nbsp; Cupertino, CA
   </footer>
 
+  <script>
+window.addEventListener('pageshow', function (event) {
+  if (event.persisted) {
+    var form = document.querySelector('.contact-form');
+    if (form) form.reset();
+  }
+});
+</script>
 </body>
 </html>
