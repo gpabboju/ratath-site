@@ -1,428 +1,155 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ratath LLC – Cloud Solutions & IT Consulting</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<html lang="en"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ratath LLC – Cloud Solutions &amp; IT Consulting</title>
+<meta name="description" content="Ratath LLC delivers cloud architecture, software licensing, and managed IT infrastructure services. Based in Cupertino, CA, serving clients across the United States." />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#101828;--gray:#5b6b82;--blue:#0071e3;--orange:#f26522;--soft:#f5f7fa;--line:#e4e9f0;--dark:#0b1220}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Inter,Arial,sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.preview-banner{background:#e8f2fe;color:#004a8f;text-align:center;padding:.55rem 1rem;font-size:.82rem;font-weight:600;position:relative;z-index:5}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:saturate(180%) blur(20px);background:rgba(255,255,255,.78);border-bottom:1px solid rgba(16,24,40,.07)}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 24px;height:58px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:1.22rem;letter-spacing:-.03em}
+.logo span{color:var(--orange)}
+.links{display:flex;gap:2.2rem;font-size:.92rem;font-weight:500}
+.links a{color:var(--ink);text-decoration:none;opacity:.82}.links a:hover{opacity:1;color:var(--blue)}
+.nav-cta{background:var(--ink);color:#fff!important;padding:9px 18px;border-radius:980px;opacity:1!important}
+.hero{position:relative;text-align:center;padding:118px 24px 96px;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+.hero::before{width:560px;height:560px;background:#bcdcff;top:-260px;left:-120px}
+.hero::after{width:520px;height:520px;background:#ffd9c4;top:-220px;right:-140px}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:980px;padding:7px 16px;font-size:.85rem;font-weight:600;color:var(--gray);box-shadow:0 4px 16px rgba(16,24,40,.06);margin-bottom:28px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--orange);display:block}
+h1{font-size:clamp(2.9rem,7vw,5.4rem);line-height:1.02;letter-spacing:-.035em;font-weight:800;max-width:920px;margin:0 auto}
+h1 .grad{background:linear-gradient(92deg,var(--blue) 10%,#7d5cff 52%,var(--orange) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--gray);font-size:clamp(1.15rem,2.4vw,1.45rem);max-width:720px;margin:28px auto 38px;font-weight:500}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:1.02rem;padding:15px 32px;border-radius:980px;border:none;cursor:pointer;box-shadow:0 12px 28px -8px rgba(0,113,227,.55);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px -8px rgba(0,113,227,.6)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none;margin-left:12px}
+.proof{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:52px}
+.proof span{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:980px;padding:9px 18px;font-size:.9rem;font-weight:600;color:var(--gray)}
+.proof b{color:var(--ink)}
+.section{padding:104px 24px}
+.section.soft{background:var(--soft)}
+.section.dark{background:var(--dark);color:#fff}
+.wrap{max-width:1120px;margin:0 auto}
+.kicker{color:var(--blue);font-weight:700;margin-bottom:12px}
+.dark .kicker{color:#7db9ff}
+h2{font-size:clamp(2.1rem,4.8vw,3.4rem);letter-spacing:-.03em;line-height:1.08;font-weight:800;margin-bottom:16px;max-width:760px}
+.sub{color:var(--gray);font-size:1.18rem;max-width:680px;margin-bottom:52px;font-weight:500}
+.dark .sub{color:#a8b6cc}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 30px;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 44px -18px rgba(16,24,40,.22)}
+.card.wide{grid-column:span 3}.card.narrow{grid-column:span 3}
+.card .num{position:absolute;top:24px;right:28px;color:#d6dee9;font-weight:800;font-size:1.1rem}
+.card .icon{width:48px;height:48px;border-radius:14px;background:#e8f2fe;display:grid;place-items:center;margin-bottom:20px}
+.card .icon svg{width:25px;height:25px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card.hot .icon{background:#fff1e8}.card.hot .icon svg{stroke:var(--orange)}
+.card h3{font-size:1.32rem;letter-spacing:-.015em;margin-bottom:9px}
+.card p{color:var(--gray)}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}
+.about-grid p{color:#a8b6cc;font-size:1.14rem;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:26px}
+.stat b{display:block;font-size:1.9rem;letter-spacing:-.02em}
+.stat b em{color:var(--orange);font-style:normal}
+.stat span{color:#a8b6cc;font-size:.92rem}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tag{border:1px solid rgba(255,255,255,.18);border-radius:980px;padding:8px 16px;font-size:.9rem;font-weight:500;color:#e6edf7}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.why{list-style:none;display:grid;gap:16px;margin-top:26px}
+.why li{display:flex;gap:12px;font-size:1.02rem}
+.why li::before{content:"✓";color:#fff;background:var(--blue);width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;flex:none;margin-top:2px}
+form{display:grid;gap:16px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px;box-shadow:0 30px 60px -24px rgba(16,24,40,.28)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:7px;font-size:.88rem;font-weight:600}
+input,select,textarea{font:inherit;font-size:1rem;border:1px solid #cfd8e3;border-radius:12px;padding:13px 15px;width:100%;background:#fbfcfe}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;background:#fff}
+.note{color:var(--gray);font-size:.85rem}
+footer{border-top:1px solid var(--line);color:var(--gray);font-size:.88rem;padding:32px 24px;text-align:center}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero h1,.hero p,.hero .btn{animation:rise .8s ease both}
+.hero p{animation-delay:.12s}.hero .btn{animation-delay:.22s}
+@media(max-width:860px){.bento{grid-template-columns:1fr}.card.wide,.card.narrow{grid-column:span 1}.about-grid,.contact-grid{grid-template-columns:1fr}.frow{grid-template-columns:1fr}.links a:not(.nav-cta){display:none}.btn.ghost{margin:12px 0 0}}
+</style></head><body>
+<nav><div class="nav-inner">
+  <div class="logo">Ratath<span>.</span></div>
+  <div class="links"><a href="#services">Services</a><a href="#about">About</a><a class="nav-cta" href="#contact">Contact</a></div>
+</div></nav>
 
-    :root {
-      --navy: #0f1f38;
-      --navy-mid: #1a3057;
-      --sky: #3b82f6;
-      --sky-light: #eff6ff;
-      --slate: #475569;
-      --body: #1e293b;
-      --white: #ffffff;
-      --border: #e2e8f0;
-      --radius: 8px;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      color: var(--body);
-      background: var(--white);
-      line-height: 1.6;
-    }
-
-    /* NAV */
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.25rem 2rem;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      background: var(--white);
-      z-index: 10;
-    }
-    .nav-brand {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.25rem;
-      color: var(--navy);
-      letter-spacing: 0.01em;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--slate);
-      font-size: 0.875rem;
-      font-weight: 500;
-      margin-left: 2rem;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--sky); }
-
-    /* HERO */
-    .hero {
-      background: var(--navy);
-      color: var(--white);
-      padding: 5rem 2rem 4rem;
-      text-align: center;
-    }
-    .hero-label {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--sky);
-      margin-bottom: 1.25rem;
-    }
-    .hero h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      line-height: 1.15;
-      max-width: 700px;
-      margin: 0 auto 1.25rem;
-    }
-    .hero p {
-      font-size: 1.1rem;
-      color: #94a3b8;
-      max-width: 560px;
-      margin: 0 auto 2rem;
-    }
-    .hero-cta {
-      display: inline-block;
-      background: var(--sky);
-      color: var(--white);
-      padding: 0.75rem 1.75rem;
-      border-radius: var(--radius);
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-    .hero-cta:hover { background: #2563eb; }
-
-    /* SECTION WRAPPER */
-    section { padding: 4rem 2rem; max-width: 960px; margin: 0 auto; }
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--sky);
-      margin-bottom: 0.5rem;
-    }
-    .section-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(1.5rem, 3vw, 2.25rem);
-      color: var(--navy);
-      margin-bottom: 1rem;
-    }
-    .section-sub {
-      color: var(--slate);
-      max-width: 560px;
-      margin-bottom: 2.5rem;
-    }
-    hr.divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 0;
-    }
-
-    /* SERVICES GRID */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-    .service-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: box-shadow 0.2s;
-    }
-    .service-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
-    .service-icon {
-      font-size: 1.5rem;
-      margin-bottom: 0.75rem;
-    }
-    .service-card h3 {
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--navy);
-      margin-bottom: 0.5rem;
-    }
-    .service-card p {
-      font-size: 0.875rem;
-      color: var(--slate);
-      line-height: 1.6;
-    }
-
-    /* ABOUT */
-    .about-section { background: var(--sky-light); }
-    .about-inner { max-width: 960px; margin: 0 auto; padding: 4rem 2rem; }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: start;
-    }
-    @media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; } }
-    .about-grid p { color: var(--slate); margin-bottom: 1rem; font-size: 0.95rem; }
-    .stat-row { display: flex; gap: 2rem; margin-top: 1.5rem; }
-    .stat h4 { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--navy); }
-    .stat p { font-size: 0.8rem; color: var(--slate); margin: 0; }
-
-    /* EXPERTISE */
-    .expertise-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1rem;
-    }
-    .tag {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.35rem 1rem;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--navy-mid);
-    }
-
-    /* CONTACT */
-    .contact-box {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      align-items: flex-start;
-    }
-    .contact-box h3 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.4rem;
-      color: var(--navy);
-      margin-bottom: 0.5rem;
-    }
-    .contact-box p { color: var(--slate); font-size: 0.9rem; margin-bottom: 1.25rem; }
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 0.6rem;
-      font-size: 0.9rem;
-      color: var(--body);
-    }
-    .contact-item a { color: var(--sky); text-decoration: none; }
-    .contact-item a:hover { text-decoration: underline; }
-    .contact-icon { font-size: 1rem; }
-
-    /* FOOTER */
-    footer {
-      text-align: center;
-      padding: 2rem;
-      font-size: 0.8rem;
-      color: var(--slate);
-      border-top: 1px solid var(--border);
-    }
-/* CONTACT FORM */
-.contact-info { flex: 1 1 220px; }
-.contact-form { flex: 2 1 320px; display: grid; gap: 1rem; }
-.contact-form label {
-  display: grid; gap: 0.35rem;
-  font-size: 0.85rem; font-weight: 600; color: var(--navy-mid);
-}
-.contact-form input,
-.contact-form select,
-.contact-form textarea {
-  font-family: 'Inter', sans-serif; font-size: 0.95rem; color: var(--body);
-  border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 0.65rem 0.8rem; background: var(--white); width: 100%;
-}
-.contact-form textarea { min-height: 130px; resize: vertical; }
-.contact-form input:focus,
-.contact-form select:focus,
-.contact-form textarea:focus {
-  outline: 2px solid var(--sky); outline-offset: 1px; border-color: var(--sky);
-}
-.contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.contact-form button {
-  background: var(--sky); color: var(--white); border: none; cursor: pointer;
-  padding: 0.75rem 1.75rem; border-radius: var(--radius);
-  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.95rem;
-  transition: background 0.2s; justify-self: start;
-}
-.contact-form button:hover { background: #2563eb; }
-.contact-form .form-note { font-size: 0.8rem; color: var(--slate); margin: 0; }
-@media (max-width: 640px) {
-  .contact-form .form-row { grid-template-columns: 1fr; }
-}
-  </style>
-</head>
-<body>
-
-  <!-- NAV -->
-  <nav>
-    <span class="nav-brand">Ratath LLC</span>
-    <div class="nav-links">
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <div class="hero">
-    <span class="hero-label">Cloud Solutions & IT Consulting</span>
-    <h1>Infrastructure that scales with your business</h1>
-    <p>Ratath LLC delivers cloud architecture, software licensing, and managed IT infrastructure services to help organizations operate with confidence.</p>
-    <a href="#contact" class="hero-cta">Get in touch</a>
+<header class="hero">
+  <div class="eyebrow"><i></i> Cloud Solutions &amp; IT Consulting · Cupertino, CA</div>
+  <h1>Infrastructure that scales with <span class="grad">your business.</span></h1>
+  <p>Ratath LLC delivers cloud architecture, software licensing, and managed IT infrastructure services to help organizations operate with confidence.</p>
+  <div><a class="btn" href="#contact">Get in touch</a><a class="btn ghost" href="#services">Explore services</a></div>
+  <div class="proof">
+    <span><b>AWS</b> primary platform</span><span><b>Azure · GCP</b> multi-cloud</span><span><b>Kubernetes</b> &amp; Terraform</span><span><b>SMB</b> core focus</span>
   </div>
+</header>
 
-  <!-- SERVICES -->
-  <section id="services">
-    <p class="section-label">What we do</p>
-    <h2 class="section-title">Our Services</h2>
-    <p class="section-sub">We work with businesses of all sizes to design, deploy, and manage modern cloud and IT environments.</p>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon">☁️</div>
-        <h3>Cloud Architecture Design</h3>
-        <p>End-to-end cloud infrastructure design on AWS, Azure, and GCP — built for reliability, scalability, and cost efficiency.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🔑</div>
-        <h3>Software Licensing & Deployment</h3>
-        <p>Procurement, configuration, and deployment of enterprise software licenses across cloud and on-premise environments.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🛠️</div>
-        <h3>Managed IT Infrastructure</h3>
-        <p>Ongoing monitoring, maintenance, and support for servers, networks, and cloud workloads — so your team can stay focused.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">⚙️</div>
-        <h3>DevOps & CI/CD Pipelines</h3>
-        <p>Streamlined development workflows using modern DevOps practices — containers, Kubernetes, automated deployments, and more.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🔒</div>
-        <h3>Security & Compliance</h3>
-        <p>Identity management, access controls, and security audits to keep your cloud environment protected and compliant.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">📊</div>
-        <h3>IT Consulting & Strategy</h3>
-        <p>Technology roadmap planning and vendor-neutral advice to align your IT investments with your business goals.</p>
-      </div>
+<section class="section soft" id="services"><div class="wrap">
+  <p class="kicker">What we do</p><h2>Everything your IT needs. Nothing it doesn’t.</h2>
+  <p class="sub">We work with businesses of all sizes to design, deploy, and manage modern cloud and IT environments.</p>
+  <div class="bento">
+    <div class="card wide"><span class="num">01</span><div class="icon"><svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A6 6 0 0 0 6.2 8.6 4.8 4.8 0 0 0 7 18.1"/></svg></div><h3>Cloud Architecture Design</h3><p>End-to-end cloud infrastructure design on AWS, Azure, and GCP — built for reliability, scalability, and cost efficiency.</p></div>
+    <div class="card narrow hot"><span class="num">02</span><div class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 4l3 3M14 7l3 3"/></svg></div><h3>Software Licensing &amp; Deployment</h3><p>Procurement, configuration, and deployment of enterprise software licenses across cloud and on-premise environments.</p></div>
+    <div class="card narrow"><span class="num">03</span><div class="icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div><h3>Managed IT Infrastructure</h3><p>Ongoing monitoring, maintenance, and support for servers, networks, and cloud workloads — so your team can stay focused.</p></div>
+    <div class="card wide"><span class="num">04</span><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg></div><h3>DevOps &amp; CI/CD Pipelines</h3><p>Streamlined development workflows using modern DevOps practices — containers, Kubernetes, automated deployments, and more.</p></div>
+    <div class="card wide hot"><span class="num">05</span><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Security &amp; Compliance</h3><p>Identity management, access controls, and security audits to keep your cloud environment protected and compliant.</p></div>
+    <div class="card narrow"><span class="num">06</span><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>IT Consulting &amp; Strategy</h3><p>Technology roadmap planning and vendor-neutral advice to align your IT investments with your business goals.</p></div>
+  </div>
+</div></section>
+
+<section class="section dark" id="about"><div class="wrap">
+  <p class="kicker">About us</p><h2>Built on hands-on expertise.</h2>
+  <div class="about-grid">
+    <div>
+      <p>Ratath LLC is a California-based IT consulting firm specializing in cloud infrastructure and managed services. Founded to serve the growing needs of startups and small-to-mid-size businesses, we bring enterprise-grade expertise without the enterprise overhead.</p>
+      <p>Our team has deep hands-on experience with AWS, Kubernetes, Terraform, and modern DevOps tooling — built through years of real-world deployment and infrastructure management.</p>
+      <div class="tags"><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">GCP</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">ArgoCD</span><span class="tag">Linux</span><span class="tag">Networking</span><span class="tag">IAM &amp; Security</span><span class="tag">GitHub Actions</span></div>
     </div>
-  </section>
-
-  <hr class="divider" />
-
-  <!-- ABOUT -->
-  <div class="about-section" id="about">
-    <div class="about-inner">
-      <p class="section-label">About us</p>
-      <h2 class="section-title">Built on hands-on expertise</h2>
-      <div class="about-grid">
-        <div>
-          <p>Ratath LLC is a California-based IT consulting firm specializing in cloud infrastructure and managed services. Founded to serve the growing needs of startups and small-to-mid-size businesses, we bring enterprise-grade expertise without the enterprise overhead.</p>
-          <p>Our team has deep hands-on experience with AWS, Kubernetes, Terraform, and modern DevOps tooling — built through years of real-world deployment and infrastructure management.</p>
-          <div class="stat-row">
-            <div class="stat"><h4>AWS</h4><p>Primary cloud platform</p></div>
-            <div class="stat"><h4>SMB</h4><p>Core client focus</p></div>
-          </div>
-        </div>
-        <div>
-          <p><strong>Technology expertise:</strong></p>
-          <div class="expertise-list">
-            <span class="tag">AWS</span>
-            <span class="tag">Azure</span>
-            <span class="tag">GCP</span>
-            <span class="tag">Kubernetes</span>
-            <span class="tag">Terraform</span>
-            <span class="tag">Docker</span>
-            <span class="tag">CI/CD</span>
-            <span class="tag">ArgoCD</span>
-            <span class="tag">Linux</span>
-            <span class="tag">Networking</span>
-            <span class="tag">IAM & Security</span>
-            <span class="tag">GitHub Actions</span>
-          </div>
-          <br />
-          <p><strong>Who we serve:</strong></p>
-          <div class="expertise-list">
-            <span class="tag">Startups</span>
-            <span class="tag">Small Businesses</span>
-            <span class="tag">Mid-size Enterprises</span>
-            <span class="tag">Technology Companies</span>
-          </div>
-        </div>
-      </div>
+    <div class="stats">
+      <div class="stat"><b>AWS<em>.</em></b><span>Primary cloud platform</span></div>
+      <div class="stat"><b>SMB<em>.</em></b><span>Core client focus</span></div>
+      <div class="stat"><b>CA<em>.</em></b><span>Based in Cupertino</span></div>
+      <div class="stat"><b>USA<em>.</em></b><span>Serving clients nationwide</span></div>
     </div>
   </div>
+</div></section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <p class="section-label">Get in touch</p>
-  <h2 class="section-title">Contact Us</h2>
-  <p class="section-sub">Ready to discuss your cloud or IT needs? Send us a message and we'll get back to you promptly.</p>
-  <div class="contact-box">
-    <div class="contact-info">
-      <h3>Ratath LLC</h3>
-      <p>Based in Cupertino, CA — serving clients across the United States.</p>
-      <div class="contact-item">
-        <span class="contact-icon">📍</span>
-        Cupertino, CA, United States
-      </div>
+<section class="section" id="contact"><div class="wrap">
+  <p class="kicker">Get in touch</p><h2>Let’s build what’s next.</h2>
+  <p class="sub">Ready to discuss your cloud or IT needs? Send us a message and we'll get back to you promptly.</p>
+  <div class="contact-grid">
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:10px">Ratath LLC</h3>
+      <p style="color:var(--gray)">Based in Cupertino, CA — serving clients across the United States.</p>
+      <ul class="why">
+        <li>Cloud architecture on AWS, Azure &amp; GCP</li>
+        <li>Software licensing &amp; deployment</li>
+        <li>Managed IT, DevOps &amp; security</li>
+        <li>Cupertino, CA, United States</li>
+      </ul>
     </div>
     <form class="contact-form" action="https://formspree.io/f/xbgybkky" method="POST">
-      <div class="form-row">
-        <label>
-          Your name *
-          <input type="text" name="name" required autocomplete="name" />
-        </label>
-        <label>
-          Company / organization
-          <input type="text" name="company" autocomplete="organization" />
-        </label>
-      </div>
-      <div class="form-row">
-        <label>
-          Work email *
-          <input type="email" name="email" required autocomplete="email" />
-        </label>
-        <label>
-          Phone (optional)
-          <input type="tel" name="phone" autocomplete="tel" />
-        </label>
-      </div>
-      <label>
-        Subject
-        <select name="subject">
-          <option>Software licensing</option>
-          <option>Cloud &amp; IT services</option>
-          <option>Government opportunity</option>
-          <option>Teaming / partnership</option>
-          <option>Other</option>
-        </select>
-      </label>
-      <label>
-        Message *
-        <textarea name="message" required></textarea>
-      </label>
+      <div class="frow"><label>Your name *<input type="text" name="name" required autocomplete="name"/></label><label>Company / organization<input type="text" name="company" autocomplete="organization"/></label></div>
+      <div class="frow"><label>Work email *<input type="email" name="email" required autocomplete="email"/></label><label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"/></label></div>
+      <label>Subject<select name="subject"><option>Software licensing</option><option>Cloud &amp; IT services</option><option>Government opportunity</option><option>Teaming / partnership</option><option>Other</option></select></label>
+      <label>Message *<textarea name="message" required></textarea></label>
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" />
       <input type="hidden" name="_subject" value="[Ratath Website] New enquiry" />
-      <button type="submit">Send message</button>
-      <p class="form-note">We reply by email. Please don't include passwords or sensitive personal information.</p>
+      <button class="btn" type="submit" style="justify-self:start">Send message</button>
+      <p class="note">We reply by email. Please don't include passwords or sensitive personal information.</p>
     </form>
   </div>
-</section>
-
-  <!-- FOOTER -->
-  <footer>
-    &copy; 2027 Ratath LLC. All rights reserved. &nbsp;|&nbsp; Cloud Solutions & IT Consulting &nbsp;|&nbsp; Cupertino, CA
-  </footer>
-
-  <script>
+</div></section>
+<footer>© 2027 Ratath LLC. All rights reserved. &nbsp;|&nbsp; Cloud Solutions &amp; IT Consulting &nbsp;|&nbsp; Cupertino, CA</footer>
+<script>
 window.addEventListener('pageshow', function (event) {
   if (event.persisted) {
     var form = document.querySelector('.contact-form');
@@ -430,5 +157,4 @@ window.addEventListener('pageshow', function (event) {
   }
 });
 </script>
-</body>
-</html>
+</body></html>
