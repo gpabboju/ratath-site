@@ -222,6 +222,38 @@
       color: var(--slate);
       border-top: 1px solid var(--border);
     }
+/* CONTACT FORM */
+.contact-info { flex: 1 1 220px; }
+.contact-form { flex: 2 1 320px; display: grid; gap: 1rem; }
+.contact-form label {
+  display: grid; gap: 0.35rem;
+  font-size: 0.85rem; font-weight: 600; color: var(--navy-mid);
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  font-family: 'Inter', sans-serif; font-size: 0.95rem; color: var(--body);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 0.65rem 0.8rem; background: var(--white); width: 100%;
+}
+.contact-form textarea { min-height: 130px; resize: vertical; }
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--sky); outline-offset: 1px; border-color: var(--sky);
+}
+.contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.contact-form button {
+  background: var(--sky); color: var(--white); border: none; cursor: pointer;
+  padding: 0.75rem 1.75rem; border-radius: var(--radius);
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.95rem;
+  transition: background 0.2s; justify-self: start;
+}
+.contact-form button:hover { background: #2563eb; }
+.contact-form .form-note { font-size: 0.8rem; color: var(--slate); margin: 0; }
+@media (max-width: 640px) {
+  .contact-form .form-row { grid-template-columns: 1fr; }
+}
   </style>
 </head>
 <body>
@@ -328,34 +360,66 @@
     </div>
   </div>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <p class="section-label">Get in touch</p>
-    <h2 class="section-title">Contact Us</h2>
-    <p class="section-sub">Ready to discuss your cloud or IT needs? Reach out and we'll get back to you promptly.</p>
-    <div class="contact-box">
-      <div>
-        <h3>Ratath LLC</h3>
-        <p>Based in Cupertino, CA — serving clients across the United States.</p>
-        <div class="contact-item">
-          <span class="contact-icon">✉️</span>
-          <a href="mailto:gangadhar@ratath.com">gangadhar@ratath.com</a>
-        </div>
-        <div class="contact-item">
-          <span class="contact-icon">📞</span>
-          <a href="tel:+16503021396">+1 650-302-1396</a>
-        </div>
-        <div class="contact-item">
-          <span class="contact-icon">📍</span>
-          Cupertino, CA, United States
-        </div>
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get in touch</p>
+  <h2 class="section-title">Contact Us</h2>
+  <p class="section-sub">Ready to discuss your cloud or IT needs? Send us a message and we'll get back to you promptly.</p>
+  <div class="contact-box">
+    <div class="contact-info">
+      <h3>Ratath LLC</h3>
+      <p>Based in Cupertino, CA — serving clients across the United States.</p>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        Cupertino, CA, United States
       </div>
     </div>
-  </section>
+    <form class="contact-form" action="https://formspree.io/f/xbgybkky" method="POST">
+      <div class="form-row">
+        <label>
+          Your name *
+          <input type="text" name="name" required autocomplete="name" />
+        </label>
+        <label>
+          Company / organization
+          <input type="text" name="company" autocomplete="organization" />
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          Work email *
+          <input type="email" name="email" required autocomplete="email" />
+        </label>
+        <label>
+          Phone (optional)
+          <input type="tel" name="phone" autocomplete="tel" />
+        </label>
+      </div>
+      <label>
+        Subject
+        <select name="subject">
+          <option>Software licensing</option>
+          <option>Cloud &amp; IT services</option>
+          <option>Government opportunity</option>
+          <option>Teaming / partnership</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>
+        Message *
+        <textarea name="message" required></textarea>
+      </label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" />
+      <input type="hidden" name="_subject" value="[Ratath Website] New enquiry" />
+      <button type="submit">Send message</button>
+      <p class="form-note">We reply by email. Please don't include passwords or sensitive personal information.</p>
+    </form>
+  </div>
+</section>
 
   <!-- FOOTER -->
   <footer>
-    &copy; 2024 Ratath LLC. All rights reserved. &nbsp;|&nbsp; Cloud Solutions & IT Consulting &nbsp;|&nbsp; Cupertino, CA
+    &copy; 2027 Ratath LLC. All rights reserved. &nbsp;|&nbsp; Cloud Solutions & IT Consulting &nbsp;|&nbsp; Cupertino, CA
   </footer>
 
 </body>
